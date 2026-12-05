@@ -1,0 +1,14 @@
+max_parallel: 2
+
+jobs:
+  - id: A
+    command: ["echo", "Job A"]
+    depends_on: []
+
+  - id: B
+    command: ["echo", "Job B"]
+    depends_on: [A]
+
+  - id: C
+    command: ["echo", "Job C"]
+    depends_on: [B]

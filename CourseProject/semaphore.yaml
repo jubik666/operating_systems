@@ -1,0 +1,19 @@
+max_parallel: 2
+
+semaphores:
+  database: 1
+
+jobs:
+  - id: A
+    command: ["sleep", "2"]
+    depends_on: []
+    semaphore: database
+
+  - id: B
+    command: ["sleep", "2"]
+    depends_on: []
+    semaphore: database
+
+  - id: C
+    command: ["echo", "Finished"]
+    depends_on: [A, B]

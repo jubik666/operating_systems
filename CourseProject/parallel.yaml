@@ -1,0 +1,14 @@
+max_parallel: 2
+
+jobs:
+  - id: A
+    command: ["sleep", "2"]
+    depends_on: []
+
+  - id: B
+    command: ["sleep", "2"]
+    depends_on: []
+
+  - id: C
+    command: ["echo", "Finished"]
+    depends_on: [A, B]
